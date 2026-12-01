@@ -6,7 +6,7 @@ A class prototype for AI in Public Health Governance. It has a plain-language, s
 
 | Path | What it is |
 |---|---|
-| `content/iud.json`, `content/cervical.json` | The library: cards, sources, and the "why this is harder" notes. Edit these to change the content. |
+| `content/iud.json`, `content/cervical.json`, `content/prenatal.json` | The library: cards, sources, and the "why this is harder" notes. Edit these to change the content. |
 | `app/template.html` | The page: Learn tab, Visit helper, and "How it is checked". |
 | `app/index.html` | The built page (library inlined). Generated. |
 | `tools/build.py` | Builds `app/index.html` and checks that every citation points to a real source. |
@@ -35,6 +35,10 @@ When the page is opened outside Claude (for example on Vercel), the live helper 
 ## Running the test scenarios (no API cost)
 
 Open the Claude-hosted page, go to the "How it is checked" tab, and use "Run the test scenarios" at the bottom. It sends each scenario in `eval/scenarios.json` through the live helper using the viewer's own Claude account, applies the page's checks, and lets you copy a results table with empty columns for the human scores in `eval/rubric.md`. It only appears when the live helper is available, not on the public demo site. `tests/e2e_runner.py` tests this screen with a stand-in for Claude.
+
+## Live helper on the public site (API)
+
+`api/sample.js` is a Vercel serverless function that calls the Anthropic API. It needs two environment variables in Vercel (`ANTHROPIC_API_KEY`, `ACCESS_CODE`), and it stays off until both are set. See `docs/api-setup.md` for the steps, the spend limit, and the tests (`tests/api_unit.js`, `tests/api_page.py`).
 
 ## Deploying
 

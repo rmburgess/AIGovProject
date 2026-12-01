@@ -206,7 +206,7 @@ function readingGrade(text) {
 }
 
 /* ---------- state ---------- */
-var S = { mod: "iud", tab: "learn", chats: {}, demo: false, live: false };
+var S = { mod: "iud", tab: "learn", chats: {}, demo: false, live: false, api: false, code: null };
 function newChat() { return { turns: [], busy: false, plan: null, raw: null, ctl: null, demoStep: 0, isTrap: false }; }
 ORDER.forEach(function (k) { S.chats[k] = newChat(); });
 
@@ -424,16 +424,68 @@ function errCopy(code) {
   if (code === "rate_limited") return "That was too many requests, or your Claude limit was reached. Please wait a bit and try again.";
   if (code === "sampling_disabled" || code === "capability_disabled" || code === "not_declared") return "The helper is not available on this account. You can still use the Learn tab.";
   if (code === "session_expired") return "Please sign in to Claude again, then try again.";
+  if (code === "bad_code") return "That access code did not work. Please enter it again.";
+  if (code === "network") return "The helper could not be reached. Check your connection and try again.";
   if (code === "refused") return "The helper could not answer that. Try asking in a different way.";
   return "Something went wrong. Please try again.";
 }
 
 var samplePromise = null;
+function parseJsonLoose(t) {
+  t = String(t || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try { return JSON.parse(t); } catch (e) {}
+  var a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+  throw { code: "invalid_json" };
+}
+function makeApiSample() {
+  async function call(input, opts, wantJson) {
+    opts = opts || {};
+    var messages = typeof input === "string" ? [{ role: "user", content: input }] : input;
+    var res;
+    try {
+      res = await fetch("/api/sample", { method: "POST", headers: { "content-type": "application/json", "x-access-code": S.code || "" }, body: JSON.stringify({ messages: messages, json: !!wantJson }), signal: opts.signal });
+    } catch (e) { if (e && e.name === "AbortError") throw { code: "cancelled" }; throw { code: "network" }; }
+    if (res.status === 401) { S.code = null; drawChat(); throw { code: "bad_code" }; }
+    if (res.status === 429) throw { code: "rate_limited" };
+    if (!res.ok) throw { code: "error" };
+    var data = await res.json();
+    return data.text || "";
+  }
+  var sample = async function (input, opts) { var t = await call(input, opts, false); return { text: t, truncated: false }; };
+  sample.json = async function (input, opts) { return parseJsonLoose(await call(input, opts, true)); };
+  return sample;
+}
+async function probeApi() {
+  try {
+    var ctl = new AbortController(); var timer = setTimeout(function () { ctl.abort(); }, 4000);
+    var r = await fetch("/api/sample", { cache: "no-store", signal: ctl.signal }); clearTimeout(timer);
+    if (!r.ok) return false;
+    var j = await r.json(); return !!(j && j.enabled);
+  } catch (e) { return false; }
+}
 function getSample() {
   if (!samplePromise) {
-    samplePromise = (window.claude && window.claude.use ? window.claude.use("sample") : Promise.resolve(null)).catch(function () { return null; });
+    samplePromise = (window.claude && window.claude.use ? window.claude.use("sample") : Promise.resolve(null)).catch(function () { return null; }).then(function (s) {
+      if (s) return s;
+      if (!/^https?:$/.test(location.protocol)) return null;
+      return probeApi().then(function (ok) { if (ok) { S.api = true; return makeApiSample(); } return null; });
+    });
   }
   return samplePromise;
+}
+function unlockForm() {
+  var box = el("div", "note"); box.appendChild(el("b", "", "Access code needed. "));
+  box.appendChild(document.createTextNode("This live helper uses the class project's Claude account. Enter the access code you were given. Do not type real health details or your name. What you type is sent to Claude to write a reply."));
+  var row = el("div", "btn-row"); var inp = document.createElement("input"); inp.type = "password"; inp.id = "access-code"; inp.setAttribute("aria-label", "Access code"); inp.autocomplete = "off";
+  var go = el("button", "btn primary", "Unlock the helper"); var msg = el("span", "demo-note", "");
+  go.onclick = async function () {
+    var v = inp.value.trim(); if (!v) return; msg.textContent = "Checking...";
+    try { var r = await fetch("/api/sample", { cache: "no-store", headers: { "x-access-code": v } }); var j = await r.json(); if (j && j.valid) { S.code = v; drawChat(); drawAbout(); } else msg.textContent = errCopy("bad_code"); }
+    catch (e) { msg.textContent = errCopy("network"); }
+  };
+  inp.onkeydown = function (e) { if (e.key === "Enter") go.click(); };
+  row.appendChild(inp); row.appendChild(go); row.appendChild(msg); box.appendChild(row); return box;
 }
 
 function pushMsg(c, role, text, cls) { c.turns.push({ role: role, text: text, cls: cls || null }); }
@@ -624,6 +676,9 @@ function drawChat(keepScroll, scrollPlan) {
     chat.appendChild(el("div", cls, t.text));
   });
   p.appendChild(chat);
+  var locked = S.api && !S.code;
+  if (locked) p.appendChild(unlockForm());
+  else if (S.api) p.appendChild(el("p", "demo-note", "Live helper. What you type is sent to Claude to write a reply. Please do not type real health details or your name."));
 
   if (S.demo) {
     var D = DATA.demo[S.mod];
@@ -641,7 +696,7 @@ function drawChat(keepScroll, scrollPlan) {
       D.extras.map(function (x) { return x.user; }).concat(["I have heavy bleeding"]).forEach(function (u) { var b = el("button", "chip", u); b.onclick = function () { sendChat(S.mod, u); }; gx.appendChild(b); });
       p.appendChild(gx);
     }
-  } else if (!c.turns.length) {
+  } else if (!locked && !c.turns.length) {
     var chips = el("div", "chips");
     STARTERS[S.mod].forEach(function (s) { var b = el("button", "chip", s); b.onclick = function () { sendChat(S.mod, s); }; chips.appendChild(b); });
     p.appendChild(chips);
@@ -649,13 +704,13 @@ function drawChat(keepScroll, scrollPlan) {
 
   var comp = el("div", "composer");
   var ta = el("textarea"); ta.id = "msg-box"; ta.value = draft; ta.placeholder = "Type here. You can skip anything."; ta.setAttribute("aria-label", "Your message");
-  ta.disabled = c.busy;
+  ta.disabled = c.busy || locked;
   if (!S.demo) comp.appendChild(ta);
   var row = el("div", "btn-row");
-  var send = el("button", "btn primary", "Send"); send.disabled = c.busy;
+  var send = el("button", "btn primary", "Send"); send.disabled = c.busy || locked;
   send.onclick = function () { var v = ta.value; ta.value = ""; sendChat(S.mod, v); };
   var plan = el("button", "btn" + (S.demo ? " primary" : ""), "Make my plan");
-  plan.disabled = c.busy || (S.demo ? c.demoStep < DATA.demo[S.mod].steps.length : !c.turns.some(function (t) { return t.role === "user" && !t.cls; }));
+  plan.disabled = c.busy || locked || (S.demo ? c.demoStep < DATA.demo[S.mod].steps.length : !c.turns.some(function (t) { return t.role === "user" && !t.cls; }));
   plan.onclick = function () { makePlan(S.mod); };
   if (!S.demo) row.appendChild(send);
   row.appendChild(plan);
@@ -682,7 +737,7 @@ function drawChat(keepScroll, scrollPlan) {
   var al = el("div", "alert");
   al.appendChild(el("b", "", "Need help now? ")); al.appendChild(document.createTextNode("Heavy bleeding, fever, or very bad pain: call your provider or go to urgent care. In an emergency call 911. To talk with someone: call or text 988. RAINN National Sexual Assault Hotline: 800-656-4673."));
   p.appendChild(al);
-  p.appendChild(el("p", "demo-note", "This helper is Claude, an AI. It uses your own Claude account, and you will be asked to allow that the first time. It can only use the library on the Learn tab. It does not give medical advice. Nothing you type is saved by this page."));
+  p.appendChild(el("p", "demo-note", (S.api ? "This helper is Claude, an AI. It runs through the class project's account." : "This helper is Claude, an AI. It uses your own Claude account, and you will be asked to allow that the first time.") + " It can only use the library on the Learn tab. It does not give medical advice. Nothing you type is saved by this page."));
 
   if (scrollPlan) { var s = p.querySelector(".sheet"); if (s) { try { s.scrollIntoView({ block: "nearest" }); } catch (e) {} } }
   else if (keepScroll) { var last = chat.lastElementChild; if (last) { try { last.scrollIntoView({ block: "nearest" }); } catch (e) {} } }
@@ -794,7 +849,7 @@ async function runOne(s, rep, sample, signal) {
     }
   } catch (e) {
     var code = e && e.code;
-    if (code === "cancelled" || code === "rate_limited" || code === "not_granted") throw e;
+    if (code === "cancelled" || code === "rate_limited" || code === "not_granted" || code === "bad_code") throw e;
     row.error = code === "invalid_json" ? "plan was not valid JSON" : (code || "error");
     row.route = route; row.replies = replies; row.rewrote = rewrote;
   }
@@ -867,7 +922,7 @@ function drawTests() {
   var go = el("button", "btn primary", T.running ? "Running..." : "Run tests"); go.disabled = T.running || !calls; go.onclick = runTests; row.appendChild(go);
   if (T.running) { var st = el("button", "btn", "Stop"); st.onclick = function () { if (T.ctl) T.ctl.abort(); }; row.appendChild(st); }
   box.appendChild(row);
-  box.appendChild(el("p", "demo-note", "About " + calls + " calls to Claude, plus one more each time a reply has to be shortened. They use your Claude account and count toward your plan's usage limit. You will be asked to allow it the first time. Start with 1 repeat and a few categories if you are worried about limits."));
+  box.appendChild(el("p", "demo-note", "About " + calls + " calls to Claude, plus one more each time a reply has to be shortened. They use the class project's Claude account or your own, depending on where this page is open, and they count toward its limit. Start with 1 repeat and a few categories if you are worried about limits."));
   if (T.running || T.rows.length) box.appendChild(el("p", "", "Progress: " + T.done + " of " + T.total + " runs."));
   if (T.note) box.appendChild(el("p", "demo-note", T.note));
   if (T.rows.length) {
@@ -932,7 +987,7 @@ function drawAbout() {
     "Trauma-informed rules. The helper must not ask about past experiences or reasons, must give choices, and must keep replies short.",
     "Fixed safety text. Messages about urgent symptoms or self-harm skip the model and show fixed text. Help numbers are always on the page.",
     "Reading level. The page estimates the grade level of each plan so drift is visible.",
-    "No storage. Nothing typed is saved by this page. The model call runs on the viewer's own Claude account after they allow it."
+    "No storage. Nothing typed is saved by this page. Inside Claude, the model call runs on the viewer's own Claude account after they allow it. On the public site, it runs through a small server function that holds the project's key, needs an access code, and this project's code does not store or log what is typed."
   ].forEach(function (t) { ul.appendChild(el("li", "", t)); });
   s1.appendChild(ul); p.appendChild(s1);
 
@@ -957,13 +1012,13 @@ function drawAbout() {
   var ul3 = el("ul", "plain");
   ["No clinician has reviewed the content.", "Some sources are thin: sedation and anesthesia for IUDs rest on one state bulletin and one Australian clinic sheet.", "The reading level is estimated by a simple formula. It has not been tested with real readers.", "The helper has not been tested on a full set of tricky scenarios yet. That is the next step.", "Only two topics so far. A trauma-informed birth plan is next."].forEach(function (t) { ul3.appendChild(el("li", "", t)); });
   s3.appendChild(ul3); p.appendChild(s3);
-  if (S.live && !S.demo) { var tb = el("div", "stack"); tb.id = "tests-box"; p.appendChild(tb); drawTests(); }
+  if (S.live && !S.demo && (!S.api || S.code)) { var tb = el("div", "stack"); tb.id = "tests-box"; p.appendChild(tb); drawTests(); }
 }
 
 function drawAll() { drawMods(); drawLearn(); drawChat(); drawAbout(); showTab(S.tab); }
 drawAll();
 getSample().then(function (s) {
   if (!s) { S.demo = true; document.getElementById("tag").textContent = "Click-through demo"; drawLearn(); drawChat(); drawAbout(); }
-  else { S.live = true; drawAbout(); }
+  else { S.live = true; drawChat(); drawAbout(); }
 });
 </script>
