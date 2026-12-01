@@ -1,0 +1,233 @@
+{
+  "id": "prenatal",
+  "title": "Prenatal visit",
+  "kicker": "Prenatal care · pregnancy",
+  "headline": "How can I get ready for my prenatal visits?",
+  "intro": "Prenatal care is the care you get while you are pregnant. The first visit can feel like a lot. You can plan what to say and what to ask. You choose what to share. Here is what often happens, and what you can ask for.",
+  "figure": "visit",
+  "legend": "This is a general guide. Clinics plan visits in different ways. Your provider knows your health best. Ask them.",
+  "sources": {
+    "p1": {
+      "t": "NICHD (NIH): What happens during prenatal visits?",
+      "u": "https://www.nichd.nih.gov/health/topics/preconceptioncare/conditioninfo/prenatal-visits",
+      "kind": "US federal health agency page",
+      "date": "2017-01-31",
+      "note": "Plain-language guide. Last reviewed in 2017."
+    },
+    "p2": {
+      "t": "MedlinePlus (NIH): Your first prenatal visit",
+      "u": "https://medlineplus.gov/ency/patientinstructions/000544.htm",
+      "kind": "US National Library of Medicine patient page",
+      "note": "Plain-language guide. Lists what clinics often do at the first visit."
+    },
+    "p3": {
+      "t": "ACOG Practice Bulletin 226: Screening for fetal chromosomal abnormalities",
+      "u": "https://pubmed.ncbi.nlm.nih.gov/32804883/",
+      "kind": "US professional society guideline",
+      "date": "2020-10",
+      "note": "Says screening and diagnostic tests should be offered to all pregnant patients, and every patient may accept or decline."
+    },
+    "p4": {
+      "t": "ACOG Committee Opinion 825: Caring for patients who have experienced trauma",
+      "u": "https://opqic.org/?p=13309",
+      "kind": "US professional society opinion (abstract page)",
+      "date": "2021-04",
+      "note": "Only the abstract and a news summary were read. The full opinion was not."
+    },
+    "p5": {
+      "t": "Trauma-informed obstetric care in prenatal visits (journal article, PubMed Central)",
+      "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10184824",
+      "kind": "Journal article",
+      "note": "Recommendations for obstetric clinicians. Read through search results only. Check the full text before relying on it."
+    },
+    "p6": {
+      "t": "WHO recommendations on antenatal care for a positive pregnancy experience",
+      "u": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+      "kind": "International guideline",
+      "date": "2016-11-07",
+      "note": "Global guide, not US-specific. US clinics may plan visits differently."
+    },
+    "p7": {
+      "t": "Journal article on women's views of routine pelvic exams (PubMed Central), summarizing ACOG and ACP statements",
+      "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6420304",
+      "kind": "Journal article",
+      "note": "Secondary source. Statements are mostly about people who are not pregnant."
+    }
+  },
+  "groups": [
+    {
+      "id": "basics",
+      "title": "The basics"
+    },
+    {
+      "id": "choices",
+      "title": "Choices you can ask about"
+    },
+    {
+      "id": "planning",
+      "title": "Planning ahead"
+    }
+  ],
+  "cards": [
+    {
+      "id": "pn-first",
+      "group": "basics",
+      "name": "What happens at a first visit",
+      "level": "good",
+      "dots": null,
+      "label": "Good to know",
+      "body": "Many clinics book the first visit after about 8 weeks of pregnancy. You can call as soon as you think you are pregnant. Your provider will ask about your health, past pregnancies, and medicines. They may ask about your family health too. Blood tests are common. This is also your time to ask questions. A list helps.",
+      "harder": [
+        [
+          "If you cannot get in right away, ask what to do until your visit.",
+          [
+            "p1"
+          ]
+        ]
+      ],
+      "ask": "When is my first visit, and how long will it take?",
+      "cites": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "pn-tests",
+      "group": "basics",
+      "name": "Blood tests at the first visit",
+      "level": "good",
+      "dots": null,
+      "label": "Common",
+      "body": "Blood tests often check for hepatitis B, HIV, rubella, and syphilis. Some clinics also test for gonorrhea and chlamydia. These tests look for infections early in pregnancy.",
+      "harder": [
+        [
+          "You can ask what each test is for and when you will get the results.",
+          [
+            "p1",
+            "p2"
+          ]
+        ]
+      ],
+      "ask": "Which tests will you do today? What is each one for?",
+      "cites": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "pn-pelvic",
+      "group": "choices",
+      "name": "Pelvic exam and Pap test",
+      "level": "mixed",
+      "dots": null,
+      "label": "Ask what it is for",
+      "body": "Some guides list a full pelvic exam at the first visit. A Pap test may be done too if you are due.",
+      "harder": [
+        [
+          "Health groups do not all agree on pelvic exams when a person has no symptoms. Most of those statements are about people who are not pregnant. Ask what is right for you.",
+          [
+            "p7"
+          ]
+        ],
+        [
+          "You can ask what the exam is for and if it can wait until you are ready.",
+          [
+            "p1",
+            "p2"
+          ]
+        ]
+      ],
+      "ask": "Do I need a pelvic exam at this visit? What is it for, and can it wait?",
+      "cites": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "pn-genetic",
+      "group": "choices",
+      "name": "Tests for genetic conditions",
+      "level": "good",
+      "dots": null,
+      "label": "Your choice",
+      "body": "Your provider should offer screening tests for some chromosome conditions, like Down syndrome. This is true at any age. You can say yes, say no, or take time to think. A screening test shows a chance. It is not a final answer.",
+      "harder": [
+        [
+          "A provider may offer a different test if a screening result is high. Ask what each choice would tell you.",
+          [
+            "p3"
+          ]
+        ]
+      ],
+      "ask": "Which screening tests do you offer? What would each one tell me?",
+      "cites": [
+        "p3"
+      ]
+    },
+    {
+      "id": "pn-trauma",
+      "group": "choices",
+      "name": "Care that feels safe",
+      "level": "good",
+      "dots": null,
+      "label": "You are in charge",
+      "body": "Health groups say clinics should use a trauma-informed approach with every patient. That is true even if a person never shares their past. Feeling safe in your body and mind matters. Being asked again and again about painful things can hurt. You do not have to tell your story to get good care.",
+      "harder": [
+        [
+          "You can ask how the clinic makes visits feel safe. For example, will they tell you each step first and let you pause?",
+          [
+            "p4",
+            "p5"
+          ]
+        ]
+      ],
+      "ask": "How do you make visits feel safe? Can you tell me each step first and stop when I ask?",
+      "cites": [
+        "p4",
+        "p5"
+      ]
+    },
+    {
+      "id": "pn-schedule",
+      "group": "planning",
+      "name": "How many visits to expect",
+      "level": "mixed",
+      "dots": null,
+      "label": "Ask your clinic",
+      "body": "A world health guide says pregnant people should have at least 8 visits with a provider. The first one should be in the first 12 weeks. Your clinic may plan a different number. Group visits with other pregnant people may be offered in some places.",
+      "harder": [
+        [
+          "You can ask if one-on-one visits are an option instead of a group.",
+          [
+            "p6"
+          ]
+        ]
+      ],
+      "ask": "How many visits will I have? What will each one cover?",
+      "cites": [
+        "p6"
+      ]
+    },
+    {
+      "id": "pn-birth",
+      "group": "planning",
+      "name": "Starting a birth plan",
+      "level": "good",
+      "dots": null,
+      "label": "Start when you are ready",
+      "body": "You will have many visits to talk about a birth plan. You can start at the first visit, or later. It is OK to bring your partner or a labor coach to your visits.",
+      "harder": [
+        [
+          "Your birth wishes can change. You can talk about them again at any visit.",
+          [
+            "p2"
+          ]
+        ]
+      ],
+      "ask": "When can we start talking about my birth plan? Who can come with me?",
+      "cites": [
+        "p2"
+      ]
+    }
+  ]
+}

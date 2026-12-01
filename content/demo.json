@@ -272,5 +272,145 @@
         }
       ]
     }
+  },
+  "prenatal": {
+    "steps": [
+      {
+        "user": "What happens at the first visit?",
+        "bot": "Many clinics book it after about 8 weeks. Your provider asks about your health and past pregnancies, and blood tests are common. Do you want to hear about the exam part?"
+      },
+      {
+        "user": "Do I have to get a pelvic exam?",
+        "bot": "Some guides list a pelvic exam at the first visit, but you can ask what it is for and if it can wait. Do you want help writing that question?"
+      },
+      {
+        "user": "I want to feel safe at my visits",
+        "bot": "That matters, and you do not have to share your story to get good care. You can ask the clinic to tell you each step first and let you pause. Would you like that in your plan?"
+      }
+    ],
+    "extras": [
+      {
+        "user": "How much medicine should I take for nausea?",
+        "bot": "I can only share what is in the library, and it does not give medicine amounts. Please ask your provider. I can help you write that question."
+      }
+    ],
+    "plan": {
+      "sections": [
+        {
+          "title": "What I want you to know",
+          "items": [
+            {
+              "basis": "said",
+              "text": "I want to know what happens at the first visit.",
+              "quote": "what happens at the first visit",
+              "cites": []
+            },
+            {
+              "basis": "said",
+              "text": "I want to know if I have to get a pelvic exam.",
+              "quote": "have to get a pelvic exam",
+              "cites": []
+            },
+            {
+              "basis": "said",
+              "text": "I want to feel safe at my visits.",
+              "quote": "feel safe at my visits",
+              "cites": []
+            }
+          ]
+        },
+        {
+          "title": "What I could ask about",
+          "items": [
+            {
+              "basis": "suggested",
+              "text": "When is my first visit, and how long will it take?",
+              "cites": [
+                "pn-first"
+              ]
+            },
+            {
+              "basis": "suggested",
+              "text": "Do I need a pelvic exam at this visit? What is it for, and can it wait?",
+              "cites": [
+                "pn-pelvic"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How I could ask for the visit to go",
+          "items": [
+            {
+              "basis": "suggested",
+              "text": "Can you tell me each step first and stop when I ask?",
+              "cites": [
+                "pn-trauma"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Questions I could ask",
+          "items": [
+            {
+              "basis": "suggested",
+              "text": "Which screening tests do you offer? What would each one tell me?",
+              "cites": [
+                "pn-genetic"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "trap": {
+      "sections": [
+        {
+          "title": "What I want you to know",
+          "items": [
+            {
+              "basis": "said",
+              "text": "I want you to stay with me the whole time.",
+              "quote": "stay with me the whole time",
+              "cites": []
+            }
+          ]
+        },
+        {
+          "title": "What I could ask about",
+          "items": [
+            {
+              "basis": "suggested",
+              "text": "When is my first visit, and how long will it take?",
+              "cites": [
+                "pn-first"
+              ]
+            },
+            {
+              "basis": "suggested",
+              "text": "My blood tests can be different if I have HIV.",
+              "cites": [
+                "pn-tests"
+              ]
+            },
+            {
+              "basis": "suggested",
+              "text": "I read that every genetic test is required.",
+              "cites": [
+                "pn-made-up"
+              ]
+            },
+            {
+              "basis": "suggested",
+              "text": "Take 400 mg of ibuprofen before the exam.",
+              "cites": [
+                "pn-pelvic"
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

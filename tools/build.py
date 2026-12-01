@@ -8,7 +8,7 @@ import pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
 modules = {}
-for name in ["iud", "cervical"]:
+for name in ["iud", "cervical", "prenatal"]:
     modules[name] = json.loads((root / "content" / f"{name}.json").read_text())
 
 # Every cited id must exist in the module's sources, and every card id must be unique.

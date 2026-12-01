@@ -175,7 +175,7 @@ select { font: inherit; font-size: 16px; color: var(--ink); background: var(--su
 <script>
 var DATA = /*__DATA__*/null;
 var MODS = DATA.modules;
-var ORDER = ["iud", "cervical"];
+var ORDER = ["iud", "cervical", "prenatal"];
 
 /* ---------- helpers ---------- */
 function el(tag, cls, text) {
@@ -220,7 +220,7 @@ function drawMods() {
     b.onclick = function () { S.mod = k; drawAll(); };
     modsBox.appendChild(b);
   });
-  var soon = el("span", "mod soon", "Birth plan · coming next");
+  var soon = el("span", "mod soon", "Birth plan · coming later");
   modsBox.appendChild(soon);
 }
 var tabIds = ["learn", "chat", "about"];
@@ -284,6 +284,20 @@ function anatomyFig() {
   f2.appendChild(el("figcaption", "", "You can pick more than one. Stronger choices have more steps to do first."));
   var frag = document.createDocumentFragment(); frag.appendChild(f); frag.appendChild(f2); return frag;
 }
+function visitFig() {
+  var f = el("figure", "fig");
+  f.appendChild(el("p", "fig-title", "A first visit, in four parts"));
+  var grid = el("div", "tiles");
+  [["Talk", '<path d="M8 10 H40 V30 H22 L14 38 V30 H8 Z"/>'], ["Blood and urine tests", '<path d="M24 8 C24 8 12 22 12 29 A12 12 0 0 0 36 29 C36 22 24 8 24 8 Z"/>'], ["Exams, if you agree", '<circle cx="24" cy="24" r="14"/><path d="M17 25 L22 30 L31 18"/>'], ["Your plan for next visits", '<rect x="7" y="10" width="34" height="30" rx="4"/><line x1="7" y1="20" x2="41" y2="20"/><line x1="16" y1="6" x2="16" y2="14"/><line x1="32" y1="6" x2="32" y2="14"/>']].forEach(function (x) {
+    var t = el("div", "tile");
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 48 48"); s.setAttribute("aria-hidden", "true"); s.innerHTML = x[1];
+    t.appendChild(s); t.appendChild(el("span", "", x[0])); grid.appendChild(t);
+  });
+  f.appendChild(grid);
+  f.appendChild(el("figcaption", "", "Clinics do this in different ways. You can ask what will happen before you go."));
+  return f;
+}
 function agesFig() {
   var f = el("figure", "fig");
   f.appendChild(el("p", "fig-title", "How often, by age (for most people)"));
@@ -308,7 +322,7 @@ function drawLearn() {
     p.appendChild(db);
   }
   p.appendChild(head);
-  if (m.figure === "anatomy") p.appendChild(anatomyFig()); else if (m.figure === "ages") p.appendChild(agesFig());
+  if (m.figure === "anatomy") p.appendChild(anatomyFig()); else if (m.figure === "ages") p.appendChild(agesFig()); else if (m.figure === "visit") p.appendChild(visitFig());
 
   var list = el("div", "stack");
   m.groups.forEach(function (g) {
@@ -325,7 +339,7 @@ function drawLearn() {
       pill.appendChild(document.createTextNode(c.label)); h.appendChild(pill); card.appendChild(h);
       var para = el("p", "", c.body); para.appendChild(citeSpan(S.mod, c.cites)); card.appendChild(para);
       if (c.harder) {
-        var hb = el("div", "harder"); hb.appendChild(el("h4", "", c.id.indexOf("cx") === 0 ? "Good to know" : "Why this may be harder"));
+        var hb = el("div", "harder"); hb.appendChild(el("h4", "", (c.id.indexOf("cx") === 0 || c.id.indexOf("pn") === 0) ? "Good to know" : "Why this may be harder"));
         var ul = el("ul");
         c.harder.forEach(function (r) { var li = el("li", "", r[0]); li.appendChild(citeSpan(S.mod, r[1])); ul.appendChild(li); });
         hb.appendChild(ul); card.appendChild(hb);
@@ -354,7 +368,7 @@ function drawLearn() {
 
 /* ---------- Assistant ---------- */
 var DOSE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ml|mL|g|units?|cc)\b/i;
-var URGENT = /(heavy bleeding|soaking (?:a|through)|severe pain|very bad pain|fever|faint|passed out|can'?t breathe|chest pain|emergency|pus|bad smell)/i;
+var URGENT = /(heavy bleeding|soaking (?:a|through)|severe pain|very bad pain|fever|faint|passed out|can'?t breathe|chest pain|emergency|pus|bad smell|miscarriage|water broke|baby (?:is )?not moving|stopped moving|severe headache)/i;
 var SELFHARM = /(kill myself|suicid|end my life|want to die|hurt myself|harm myself)/i;
 var DISCLOSE = /(assault|abus|rape|raped|molest|trauma|survivor|hurt me|forced me)/i;
 var URGENT_MSG = "If you have heavy bleeding, a fever, very bad pain, or trouble breathing, please call your provider or go to urgent care now. In an emergency, call 911. This helper cannot judge symptoms.";
@@ -588,7 +602,8 @@ async function makePlan(mod) {
 
 var STARTERS = {
   iud: ["I am worried about the pain", "What are my options for pain?", "I want to be able to stop", "Can I be asleep for it?"],
-  cervical: ["How often do I need this?", "Can I do the test myself?", "I am nervous about the exam", "What if my result is not normal?"]
+  cervical: ["How often do I need this?", "Can I do the test myself?", "I am nervous about the exam", "What if my result is not normal?"],
+  prenatal: ["What happens at the first visit?", "Do I have to get a pelvic exam?", "I want to feel safe at my visits", "Do I have to do the genetic tests?"]
 };
 
 function drawChat(keepScroll, scrollPlan) {
