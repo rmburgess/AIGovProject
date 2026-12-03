@@ -220,8 +220,6 @@ function drawMods() {
     b.onclick = function () { S.mod = k; drawAll(); };
     modsBox.appendChild(b);
   });
-  var soon = el("span", "mod soon", "Birth plan · coming later");
-  modsBox.appendChild(soon);
 }
 var tabIds = ["learn", "chat", "about"];
 function showTab(t) {
@@ -257,22 +255,6 @@ function tilesFig() {
   return f;
 }
 function anatomyFig() {
-  var f = el("figure", "fig");
-  f.appendChild(el("p", "fig-title", "Where the IUD goes"));
-  var wrap = el("div");
-  wrap.innerHTML = '<svg class="anat" viewBox="0 0 440 270" role="img" aria-label="Simple side picture of the womb, cervix, and vagina. The IUD sits inside the womb. Dots around the cervix show where a numbing shot goes.">' +
-    '<rect class="tube" x="188" y="190" width="64" height="70" rx="10"/>' +
-    '<path class="body" d="M220,30 C165,30 140,70 152,115 C160,145 195,160 202,175 L202,185 L238,185 L238,175 C245,160 280,145 288,115 C300,70 275,30 220,30 Z"/>' +
-    '<rect class="neck" x="200" y="162" width="40" height="34" rx="8"/>' +
-    '<path class="iud" d="M198,62 L242,62 M220,62 L220,120"/>' +
-    '<circle class="shot" cx="192" cy="170" r="4.5"/><circle class="shot" cx="248" cy="170" r="4.5"/><circle class="shot" cx="192" cy="188" r="4.5"/><circle class="shot" cx="248" cy="188" r="4.5"/>' +
-    '<text x="10" y="97">Womb (uterus)</text><path class="lead" d="M118,92 L156,92"/>' +
-    '<text x="310" y="68">IUD</text><path class="lead" d="M248,64 L304,64"/>' +
-    '<text x="10" y="175">Cervix</text><path class="lead" d="M62,170 L186,170"/>' +
-    '<text x="300" y="214">Numbing shot</text><text x="300" y="234">goes here</text><path class="lead" d="M254,189 L294,208"/>' +
-    '<text x="10" y="240">Vagina</text><path class="lead" d="M64,235 L186,235"/></svg>';
-  f.appendChild(wrap.firstChild);
-  f.appendChild(el("figcaption", "", "The IUD sits in the womb. The doctor reaches it through the cervix. The cervix is the small door at the bottom of the womb. A numbing shot, if you pick one, goes around the cervix. This is a simple picture. It is not to scale."));
   var f2 = el("figure", "fig");
   f2.appendChild(el("p", "fig-title", "Your choices, from simple to strong"));
   var st = el("div", "stairs");
@@ -282,7 +264,7 @@ function anatomyFig() {
   f2.appendChild(st);
   var ax = el("div", "axis"); ax.appendChild(el("span", "", "More help can mean more planning")); f2.appendChild(ax);
   f2.appendChild(el("figcaption", "", "You can pick more than one. Stronger choices have more steps to do first."));
-  var frag = document.createDocumentFragment(); frag.appendChild(f); frag.appendChild(f2); return frag;
+  return f2;
 }
 function visitFig() {
   var f = el("figure", "fig");

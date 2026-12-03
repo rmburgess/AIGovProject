@@ -194,10 +194,10 @@
       "level": "mixed",
       "dots": null,
       "label": "Ask your clinic",
-      "body": "A world health guide says pregnant people should have at least 8 visits with a provider. The first one should be in the first 12 weeks. Your clinic may plan a different number. Group visits with other pregnant people may be offered in some places.",
+      "body": "A world health guide says pregnant people should have at least 8 visits with a provider. The first one should be in the first 12 weeks. Your clinic may plan a different number.",
       "harder": [
         [
-          "You can ask if one-on-one visits are an option instead of a group.",
+          "The number of visits can be different at your clinic. Ask what is planned for you.",
           [
             "p6"
           ]
