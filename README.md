@@ -1,4 +1,4 @@
-# AI Governance Project: trauma-informed reproductive health helper
+# Your Call: trauma-informed reproductive health visit helper
 
 A class prototype for AI in Public Health Governance. It has a plain-language, source-cited library and a Claude-powered helper that drafts a visit plan. See `docs/governance-draft.md` for the writeup.
 
