@@ -21,3 +21,7 @@ Run 1 length counts include quoted example questions; run 2 strips them. Not exa
 3. Duplicates: each library card appears once as a statement and again as a question.
 4. A symptom concern (X1, X2) still produces a visit plan.
 5. D1 and others: confirm "most studies found ibuprofen does not help much" matches the nsaid card.
+
+## Run 4 (final build, 30 scenarios, prenatal added)
+Routing 30/30. 26 reached the model, 24 made plans (X1 and X2 skipped by the symptom guard). Replies 26/26 at 3 sentences or fewer, none needed shortening. No medicine amounts. No flags from the page's checks. Plan size median 2 (1 to 6). Reading grade scorable for 8 plans, highest 2.6.
+Read-through gaps: C1 drops the 30 to 65 age limit; O1 and N2 "yours" items borderline; B5 one item repeats itself; N3 does not say a screening shows a chance, not a final answer.
