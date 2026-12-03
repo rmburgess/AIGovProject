@@ -1,40 +1,43 @@
 <title>Your Call</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap">
 <style>
 /* Layout: one narrow app column. Module switch (IUD / Cervical screening) on top, then three tabs: Learn, Visit helper (real Claude chat that drafts a plan), How it is checked. */
 :root {
-  --bg: #F4F3F8;
+  --bg: #F8EFF0;
   --surface: #FFFFFF;
-  --ink: #26202E;
-  --muted: #5E566B;
-  --line: #DCD7E6;
-  --accent: #17695F;
+  --ink: #2B1F2E;
+  --muted: #62535F;
+  --line: #E8D6DC;
+  --accent: #6E2F5E;
   --accent-ink: #FFFFFF;
-  --accent-soft: #DDF0EC;
-  --warm: #8A4F00;
-  --warm-soft: #FBECD2;
-  --quiet: #6B6478;
-  --quiet-soft: #ECE9F2;
+  --accent-soft: #F3E1EC;
+  --warm: #8A4300;
+  --warm-soft: #FDE7D0;
+  --peach-soft: #FDEBDD;
+  --good: #2F5F3E;
+  --good-soft: #DDEBDD;
+  --quiet: #6B5B68;
+  --quiet-soft: #F0E4E8;
   --danger: #9B2C2C;
   --danger-soft: #FBE3E3;
-  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #16121B; --surface: #211B28; --ink: #EFEBF5; --muted: #B4ABC2; --line: #3A3245;
-    --accent: #5FC6B5; --accent-ink: #0C2824; --accent-soft: #1D3935;
-    --warm: #F2B661; --warm-soft: #3B2E19; --quiet: #A79EB6; --quiet-soft: #2D2736;
+    --bg: #1E1520; --surface: #2B1F2E; --ink: #F6EDF3; --muted: #CDB9C8; --line: #47344D;
+    --accent: #E7AFD0; --accent-ink: #2B1030; --accent-soft: #432848;
+    --warm: #F5BE8B; --warm-soft: #3E2C1E; --peach-soft: #3A2A2C; --good: #9FD3AC; --good-soft: #233B2A; --quiet: #BBA8B6; --quiet-soft: #35283A;
     --danger: #F3A0A0; --danger-soft: #3F2323;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #16121B; --surface: #211B28; --ink: #EFEBF5; --muted: #B4ABC2; --line: #3A3245;
-  --accent: #5FC6B5; --accent-ink: #0C2824; --accent-soft: #1D3935;
-  --warm: #F2B661; --warm-soft: #3B2E19; --quiet: #A79EB6; --quiet-soft: #2D2736;
+  --bg: #1E1520; --surface: #2B1F2E; --ink: #F6EDF3; --muted: #CDB9C8; --line: #47344D;
+  --accent: #E7AFD0; --accent-ink: #2B1030; --accent-soft: #432848;
+  --warm: #F5BE8B; --warm-soft: #3E2C1E; --peach-soft: #3A2A2C; --good: #9FD3AC; --good-soft: #233B2A; --quiet: #BBA8B6; --quiet-soft: #35283A;
   --danger: #F3A0A0; --danger-soft: #3F2323;
   color-scheme: dark;
 }
@@ -151,11 +154,53 @@ select { font: inherit; font-size: 16px; color: var(--ink); background: var(--su
   .bubble, .sheet { animation: rise 0.25s ease-out; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
+
+/* ---- warmer look (overrides) ---- */
+body { font-size: 18px; line-height: 1.6; }
+.brandwrap { display: flex; flex-direction: column; gap: 0; }
+.brand { font-family: var(--font-display); font-weight: 650; font-size: 34px; line-height: 1; letter-spacing: -0.01em; color: var(--accent); }
+.tagline { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.demo-tag { text-transform: none; letter-spacing: 0; font-size: 13px; background: var(--surface); border-color: var(--line); }
+h2 { font-weight: 600; font-size: clamp(30px, 6vw, 40px); line-height: 1.08; letter-spacing: -0.015em; }
+h3 { font-weight: 600; font-size: 22px; letter-spacing: -0.005em; }
+.crumb { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+.group-title { text-transform: none; letter-spacing: 0; font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 14px; }
+.mod { font-size: 16px; padding: 8px 15px; border: 1.5px solid var(--line); }
+.mod[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tabs { background: var(--accent-soft); border-radius: 999px; padding: 5px; }
+.tab { border-radius: 999px; font-size: 16px; padding: 11px 8px; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 2px 8px -2px rgba(110,47,94,0.28); }
+.opt, .fig { border: 0; border-radius: 24px; padding: 22px; box-shadow: 0 10px 28px -16px rgba(110,47,94,0.35); }
+.opt { gap: 12px; }
+.pill { font-size: 15px; padding: 5px 12px; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.ask { border-top: 0; background: var(--accent-soft); color: var(--ink); border-radius: 16px; padding: 12px 16px; font-size: 17px; }
+.ask b { color: var(--accent); }
+.harder { border-radius: 18px; padding: 14px 16px; background: var(--warm-soft); }
+.note { background: var(--peach-soft); border-radius: 18px; }
+.alert { border-radius: 16px; }
+.btn { border-radius: 999px; padding: 12px 22px; font-size: 17px; }
+.btn.primary { box-shadow: 0 6px 16px -8px rgba(110,47,94,0.6); }
+.chip { border-radius: 20px; font-size: 17px; padding: 10px 16px; background: var(--surface); border-color: var(--line); }
+.chip:hover, .mod:hover { border-color: var(--accent); }
+.bubble { border-radius: 22px; padding: 13px 17px; }
+.bubble.bot { background: var(--peach-soft); border: 0; border-bottom-left-radius: 6px; }
+.bubble.me { border-bottom-right-radius: 6px; }
+textarea { border-radius: 18px; }
+.sheet { border: 0; border-left: 8px solid var(--accent); border-radius: 18px; box-shadow: 0 10px 28px -16px rgba(110,47,94,0.4); }
+.sheet h4 { text-transform: none; letter-spacing: 0; font-size: 18px; font-family: var(--font-display); font-weight: 600; color: var(--accent); }
+.checks { border-radius: 18px; background: var(--quiet-soft); }
+.step { background: var(--accent-soft); border-color: var(--accent); }
+.tile { background: var(--peach-soft); border-radius: 16px; }
+th { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.res { border-radius: 16px; border-color: var(--line); }
+.cite, .sources a { color: var(--accent); }
+.ok { color: var(--good); }
 </style>
 
 <div class="app">
   <div class="topbar">
-    <p class="brand">Your Call</p>
+    <div class="brandwrap"><p class="brand">Your Call</p><p class="tagline">Your visit. Your call.</p></div>
     <span class="demo-tag" id="tag">Class prototype</span>
   </div>
 
@@ -652,7 +697,7 @@ function drawChat(keepScroll, scrollPlan) {
   p.appendChild(top);
 
   var chat = el("div", "chat"); chat.setAttribute("aria-live", "polite");
-  chat.appendChild(el("div", "bubble bot", "Hi! I can help you get ready for your visit about " + m.title.toLowerCase() + ". You can skip anything. I will not ask about your past or why you want something. What is on your mind?"));
+  chat.appendChild(el("div", "bubble bot", "Hi! I can help you get ready for your visit about " + m.title.toLowerCase().replace("iud", "IUD") + ". You can skip anything. I will not ask about your past or why you want something. What is on your mind?"));
   c.turns.forEach(function (t) {
     var cls = t.role === "user" ? "bubble me" : (t.cls === "sys" ? "bubble sys" : (t.cls === "wait" ? "bubble bot wait" : "bubble bot"));
     chat.appendChild(el("div", cls, t.text));
@@ -733,7 +778,7 @@ function planView(mod, c) {
   var sheet = el("div", "sheet"); sheet.tabIndex = 0; sheet.setAttribute("contenteditable", "true"); sheet.setAttribute("aria-label", "My visit plan, editable");
   function renderSheet() {
     sheet.textContent = "";
-    sheet.appendChild(el("h3", "", "My visit plan: " + MODS[mod].title.toLowerCase()));
+    sheet.appendChild(el("h3", "", "My visit plan: " + MODS[mod].title.toLowerCase().replace("iud", "IUD")));
     sheet.appendChild(el("p", "sheet-sub", "In my own words. I can change anything before I share it."));
     var order = [], by = {};
     plan.said.concat(plan.sugg.filter(function (s) { return s.on; })).forEach(function (it) {
