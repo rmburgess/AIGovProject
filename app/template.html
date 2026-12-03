@@ -1,43 +1,43 @@
 <title>Your Call</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Public+Sans:wght@400..700&display=swap">
 <style>
 /* Layout: one narrow app column. Module switch (IUD / Cervical screening) on top, then three tabs: Learn, Visit helper (real Claude chat that drafts a plan), How it is checked. */
 :root {
-  --bg: #F8EFF0;
-  --surface: #FFFFFF;
-  --ink: #2B1F2E;
-  --muted: #62535F;
-  --line: #E8D6DC;
-  --accent: #6E2F5E;
+  --bg: #EFE8DC;
+  --surface: #FBF8F2;
+  --ink: #231F1A;
+  --muted: #5B5348;
+  --line: #D6CAB8;
+  --accent: #2F4F3F;
   --accent-ink: #FFFFFF;
-  --accent-soft: #F3E1EC;
-  --warm: #8A4300;
-  --warm-soft: #FDE7D0;
-  --peach-soft: #FDEBDD;
+  --accent-soft: #DCE5D6;
+  --warm: #85530A;
+  --warm-soft: #F2DFB5;
+  --peach-soft: #F3E6D1;
   --good: #2F5F3E;
-  --good-soft: #DDEBDD;
-  --quiet: #6B5B68;
-  --quiet-soft: #F0E4E8;
+  --good-soft: #DCE7D4;
+  --quiet: #675E52;
+  --quiet-soft: #E6DDCD;
   --danger: #9B2C2C;
-  --danger-soft: #FBE3E3;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --danger-soft: #F7E0DA;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1E1520; --surface: #2B1F2E; --ink: #F6EDF3; --muted: #CDB9C8; --line: #47344D;
-    --accent: #E7AFD0; --accent-ink: #2B1030; --accent-soft: #432848;
-    --warm: #F5BE8B; --warm-soft: #3E2C1E; --peach-soft: #3A2A2C; --good: #9FD3AC; --good-soft: #233B2A; --quiet: #BBA8B6; --quiet-soft: #35283A;
+    --bg: #1C1A16; --surface: #27231E; --ink: #F2EBDD; --muted: #C4B9A6; --line: #3D372E;
+    --accent: #9CC8A8; --accent-ink: #12261A; --accent-soft: #2B3A30;
+    --warm: #E8BD6A; --warm-soft: #3A2F18; --peach-soft: #322A20; --good: #A9D3A0; --good-soft: #26351F; --quiet: #B5AA97; --quiet-soft: #302B24;
     --danger: #F3A0A0; --danger-soft: #3F2323;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1E1520; --surface: #2B1F2E; --ink: #F6EDF3; --muted: #CDB9C8; --line: #47344D;
-  --accent: #E7AFD0; --accent-ink: #2B1030; --accent-soft: #432848;
-  --warm: #F5BE8B; --warm-soft: #3E2C1E; --peach-soft: #3A2A2C; --good: #9FD3AC; --good-soft: #233B2A; --quiet: #BBA8B6; --quiet-soft: #35283A;
+  --bg: #1C1A16; --surface: #27231E; --ink: #F2EBDD; --muted: #C4B9A6; --line: #3D372E;
+  --accent: #9CC8A8; --accent-ink: #12261A; --accent-soft: #2B3A30;
+  --warm: #E8BD6A; --warm-soft: #3A2F18; --peach-soft: #322A20; --good: #A9D3A0; --good-soft: #26351F; --quiet: #B5AA97; --quiet-soft: #302B24;
   --danger: #F3A0A0; --danger-soft: #3F2323;
   color-scheme: dark;
 }
@@ -169,8 +169,8 @@ h3 { font-weight: 600; font-size: 22px; letter-spacing: -0.005em; }
 .mod[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .tabs { background: var(--accent-soft); border-radius: 999px; padding: 5px; }
 .tab { border-radius: 999px; font-size: 16px; padding: 11px 8px; }
-.tab[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 2px 8px -2px rgba(110,47,94,0.28); }
-.opt, .fig { border: 0; border-radius: 24px; padding: 22px; box-shadow: 0 10px 28px -16px rgba(110,47,94,0.35); }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 2px 8px -2px rgba(47,79,63,0.28); }
+.opt, .fig { border: 0; border-radius: 24px; padding: 22px; box-shadow: 0 10px 28px -16px rgba(47,79,63,0.35); }
 .opt { gap: 12px; }
 .pill { font-size: 15px; padding: 5px 12px; }
 .pill.good { background: var(--good-soft); color: var(--good); }
@@ -180,14 +180,14 @@ h3 { font-weight: 600; font-size: 22px; letter-spacing: -0.005em; }
 .note { background: var(--peach-soft); border-radius: 18px; }
 .alert { border-radius: 16px; }
 .btn { border-radius: 999px; padding: 12px 22px; font-size: 17px; }
-.btn.primary { box-shadow: 0 6px 16px -8px rgba(110,47,94,0.6); }
+.btn.primary { box-shadow: 0 6px 16px -8px rgba(47,79,63,0.6); }
 .chip { border-radius: 20px; font-size: 17px; padding: 10px 16px; background: var(--surface); border-color: var(--line); }
 .chip:hover, .mod:hover { border-color: var(--accent); }
 .bubble { border-radius: 22px; padding: 13px 17px; }
 .bubble.bot { background: var(--peach-soft); border: 0; border-bottom-left-radius: 6px; }
 .bubble.me { border-bottom-right-radius: 6px; }
 textarea { border-radius: 18px; }
-.sheet { border: 0; border-left: 8px solid var(--accent); border-radius: 18px; box-shadow: 0 10px 28px -16px rgba(110,47,94,0.4); }
+.sheet { border: 0; border-left: 8px solid var(--accent); border-radius: 18px; box-shadow: 0 10px 28px -16px rgba(47,79,63,0.4); }
 .sheet h4 { text-transform: none; letter-spacing: 0; font-size: 18px; font-family: var(--font-display); font-weight: 600; color: var(--accent); }
 .checks { border-radius: 18px; background: var(--quiet-soft); }
 .step { background: var(--accent-soft); border-color: var(--accent); }
@@ -196,6 +196,25 @@ th { text-transform: none; letter-spacing: 0; font-size: 13px; }
 .res { border-radius: 16px; border-color: var(--line); }
 .cite, .sources a { color: var(--accent); }
 .ok { color: var(--good); }
+
+/* ---- grounded look (flatter, squarer, earth tones) ---- */
+.brand { font-weight: 700; letter-spacing: 0; }
+h2, h3, .group-title, .sheet h4 { font-weight: 700; letter-spacing: 0; }
+.opt, .fig { border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+.tabs { background: var(--quiet-soft); border-radius: 12px; }
+.tab { border-radius: 9px; }
+.tab[aria-selected="true"] { box-shadow: 0 0 0 1px var(--line); }
+.mod, .chip, .btn { border-radius: 10px; }
+.btn.primary { box-shadow: none; }
+.ask, .harder, .note, .alert, .checks, .tile, .res { border-radius: 8px; }
+.ask { background: var(--accent-soft); }
+.bubble { border-radius: 12px; }
+.bubble.bot { border-bottom-left-radius: 4px; border: 1px solid var(--line); background: var(--surface); }
+.bubble.me { border-bottom-right-radius: 4px; }
+textarea { border-radius: 10px; }
+.sheet { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 8px; box-shadow: none; }
+.pill { border-radius: 6px; }
+.demo-tag { border-radius: 6px; }
 </style>
 
 <div class="app">
